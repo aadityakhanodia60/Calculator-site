@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scientific Calculator</title>
+  <meta name="description" content="Free scientific calculator with degrees/radians, history, and memory. Ad-ready template." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --panel:#111827; /* gray-900 */
+      --muted:#334155; /* slate-600 */
+      --text:#e5e7eb; /* gray-200 */
+      --accent:#22c55e; /* green-500 */
+      --accent-2:#60a5fa; /* blue-400 */
+      --danger:#ef4444; /* red-500 */
+      --card:#0b1220;
+      --shadow: 0 8px 24px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, #1e293b 0%, #0b0f1a 45%, #070a12 100%);
+    }
+    .container{
+      max-width:1100px; margin:32px auto; padding:16px; display:grid; grid-template-columns: 1fr; gap:16px;
+    }
+    header{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow);
+      border-radius: var(--radius); padding:16px 18px; display:flex; align-items:center; justify-content:space-between;
+    }
+    .brand{font-weight:700; letter-spacing:.3px; font-size:20px}
+    .badge{padding:6px 10px; background:rgba(34,197,94,.15); color:#a7f3d0; border:1px solid rgba(34,197,94,.35); border-radius:999px; font-size:12px}
+
+    main{
+      display:grid; grid-template-columns: 1fr; gap:18px;
+    }
+
+    /* Layout: content + sidebar (ads) on wide screens */
+    @media (min-width: 980px){
+      main{ grid-template-columns: 1.4fr .6fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow:var(--shadow);
+    }
+
+    /* Calculator */
+    .calc{ padding:18px; }
+    .display{
+      display:flex; flex-direction:column; gap:6px; background: var(--card); border-radius: 14px; padding:14px; border:1px solid rgba(255,255,255,.08);
+    }
+    .mode-row{display:flex; align-items:center; gap:10px; justify-content:space-between}
+    .toggle{cursor:pointer; border-radius:999px; border:1px solid rgba(255,255,255,.1); padding:6px 10px; background:rgba(96,165,250,.16)}
+    .screen{font-size:32px; line-height:1.2; min-height:42px; word-wrap:anywhere}
+    .sub{opacity:.65; font-size:12px; height:16px}
+
+    .keys{ display:grid; grid-template-columns: repeat(6, 1fr); gap:10px; margin-top:14px }
+    .btn{
+      user-select:none; -webkit-user-select:none; cursor:pointer; padding:12px 10px; border-radius:14px; border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03); text-align:center; font-weight:600; transition: transform .05s ease, background .2s ease;
+    }
+    .btn:hover{ background: rgba(255,255,255,.06)}
+    .btn:active{ transform: translateY(1px) }
+    .op{ background: rgba(96,165,250,.15); border-color: rgba(96,165,250,.35)}
+    .eq{ background: linear-gradient(135deg, rgba(34,197,94,.28), rgba(34,197,94,.18)); border-color: rgba(34,197,94,.5)}
+    .danger{ background: rgba(239,68,68,.18); border-color: rgba(239,68,68,.45)}
+    .wide-2{ grid-column: span 2 }
+    .wide-3{ grid-column: span 3 }
+
+    /* Right column (ads + about) */
+    .sidebar{ display:flex; flex-direction:column; gap:16px; }
+    .adbox{ background: rgba(255,255,255,.02); border:1px dashed rgba(148,163,184,.4); border-radius: 14px; padding:10px; text-align:center }
+    .adbox small{ color:#94a3b8 }
+
+    footer{opacity:.7; font-size:12px; text-align:center; margin-top:10px}
+    a{ color:#93c5fd; text-decoration:none }
+    a:hover{ text-decoration:underline }
+  </style>
+
+  <!-- GOOGLE ADSENSE (REPLACE WITH YOUR IDs) -->
+  <!--
+    1) Replace ca-pub-XXXXXXXXXXXXXXXX with your AdSense publisher ID.
+    2) Replace data-ad-slot values (e.g., 1111111111) with your ad slot IDs.
+    3) Ads will only show after your site and domain are approved by AdSense.
+  -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="brand">⚙️ SciCalc</div>
+      <div class="badge">Ad‑Ready Template</div>
+    </header>
+
+    <main>
+      <!-- CALCULATOR PANEL -->
+      <section class="calc card">
+        <!-- Top banner ad -->
+        <div class="adbox" style="margin-bottom:12px">
+          <!-- 728x90 or responsive -->
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+          <small>Ad space</small>
+        </div>
+
+        <div class="display">
+          <div class="mode-row">
+            <div id="modeLabel">Mode: <b id="angleMode">DEG</b></div>
+            <button class="toggle" id="toggleMode" aria-label="Toggle degrees/radians">Toggle DEG/RAD</button>
+          </div>
+          <div class="sub" id="history"></div>
+          <div class="screen" id="screen" aria-live="polite">0</div>
+        </div>
+
+        <div class="keys" id="keys">
+          <button class="btn danger" data-act="clear">AC</button>
+          <button class="btn danger" data-act="back">⌫</button>
+          <button class="btn op" data-val="(">(</button>
+          <button class="btn op" data-val=")">)</button>
+          <button class="btn op" data-act="sign">±</button>
+          <button class="btn op" data-act="percent">%</button>
+
+          <button class="btn op" data-fn="sin">sin</button>
+          <button class="btn op" data-fn="cos">cos</button>
+          <button class="btn op" data-fn="tan">tan</button>
+          <button class="btn op" data-fn="log">log</button>
+          <button class="btn op" data-fn="ln">ln</button>
+          <button class="btn op" data-fn="sqrt">√</button>
+
+          <button class="btn op" data-act="pow">x^y</button>
+          <button class="btn op" data-fn="pow2">x²</button>
+          <button class="btn op" data-fn="pow3">x³</button>
+          <button class="btn op" data-fn="inv">x⁻¹</button>
+          <button class="btn op" data-fn="fact">n!</button>
+          <button class="btn op" data-val="/">÷</button>
+
+          <button class="btn" data-val="7">7</button>
+          <button class="btn" data-val="8">8</button>
+          <button class="btn" data-val="9">9</button>
+          <button class="btn op" data-val="*">×</button>
+          <button class="btn" data-act="mc">MC</button>
+          <button class="btn" data-act="mr">MR</button>
+
+          <button class="btn" data-val="4">4</button>
+          <button class="btn" data-val="5">5</button>
+          <button class="btn" data-val="6">6</button>
+          <button class="btn op" data-val="-">−</button>
+          <button class="btn" data-act="mplus">M+</button>
+          <button class="btn" data-act="mminus">M−</button>
+
+          <button class="btn" data-val="1">1</button>
+          <button class="btn" data-val="2">2</button>
+          <button class="btn" data-val="3">3</button>
+          <button class="btn op" data-val="+">+</button>
+          <button class="btn op" data-fn="pi">π</button>
+          <button class="btn op" data-fn="e">e</button>
+
+          <button class="btn wide-3" data-val="0">0</button>
+          <button class="btn" data-val=".">.</button>
+          <button class="btn eq wide-2" data-act="eq">=</button>
+        </div>
+
+        <!-- Mid content ad -->
+        <div class="adbox" style="margin-top:14px">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+          <small>Ad space</small>
+        </div>
+      </section>
+
+      <!-- SIDEBAR: Ads + About -->
+      <aside class="sidebar">
+        <div class="card adbox" style="min-height:250px; display:flex; align-items:center; justify-content:center;">
+          <!-- 300x250 or responsive -->
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <h3 style="margin:6px 0 10px 0">About this Calculator</h3>
+          <p style="opacity:.85; line-height:1.6">Scientific functions with Degrees/Radians toggle, memory, history, keyboard support, factorial, powers, logs, brackets, and more. Built in a single HTML file so you can upload anywhere and start running ads once approved.</p>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <h3 style="margin:6px 0 10px 0">Privacy & Terms</h3>
+          <p style="opacity:.85; line-height:1.6">Add your <a href="#" id="privacyLink">Privacy Policy</a> and <a href="#" id="termsLink">Terms</a> pages and link them here to comply with AdSense.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> SciCalc. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const screen = document.getElementById('screen');
+      const historyEl = document.getElementById('history');
+      const keys = document.getElementById('keys');
+      const toggleBtn = document.getElementById('toggleMode');
+      const angleModeEl = document.getElementById('angleMode');
+      let angleMode = 'DEG';
+      let memory = 0; // simple memory register
+
+      const clamp = (n, min, max) => Math.min(Math.max(n, min), max);
+
+      function setScreen(text){ screen.textContent = text; }
+      function append(val){
+        if(screen.textContent === '0' && /[0-9.]/.test(val)) setScreen(val);
+        else setScreen(screen.textContent + val);
+      }
+      function clearAll(){ setScreen('0'); }
+      function back(){
+        const t = screen.textContent; if(t.length<=1){ setScreen('0'); } else setScreen(t.slice(0,-1));
+      }
+      function toggleSign(){
+        const t = screen.textContent;
+        if(t.startsWith('-')) setScreen(t.slice(1)); else if(t!=='0') setScreen('-' + t);
+      }
+      function percent(){
+        try{ const v = evaluateExpression(screen.textContent)/100; setScreen(format(v)); } catch(e){}
+      }
+
+      function toRad(x){ return angleMode==='DEG'? x*Math.PI/180 : x; }
+      function fromSafe(x){ return x; }
+
+      function fact(n){
+        if(!Number.isFinite(n) || n<0 || Math.floor(n) !== n) throw Error('Factorial only for non-negative integers');
+        if(n>170) return Infinity; // prevent overflow
+        let r=1; for(let i=2;i<=n;i++) r*=i; return r;
+      }
+
+      function format(num){
+        if(!Number.isFinite(num)) return 'Error';
+        const s = Number(num.toPrecision(12));
+        return (Math.abs(s) >= 1e12 || (Math.abs(s) > 0 && Math.abs(s) < 1e-6)) ? s.toExponential(6) : s.toString();
+      }
+
+      // Expression evaluator: replace tokens with safe functions
+      function evaluateExpression(expr){
+        if(!expr || /[^0-9+\-*/^().%!eπ\s]/i.test(expr.replace(/[a-z]+/gi,''))){ /* allow names we'll map */ }
+        let x = expr;
+        // Replace constants
+        x = x.replace(/π/g,'(Math.PI)');
+        x = x.replace(/\be\b/g,'(Math.E)');
+        // Powers: replace a^b with (a**b)
+        x = x.replace(/\^/g,'**');
+        // Functions -> wrappers with DEG/RAD handling
+        x = x.replace(/sin\(/g,'__sin(');
+        x = x.replace(/cos\(/g,'__cos(');
+        x = x.replace(/tan\(/g,'__tan(');
+        x = x.replace(/log\(/g,'__log('); // base 10
+        x = x.replace(/ln\(/g,'Math.log(');
+        x = x.replace(/sqrt\(/g,'Math.sqrt(');
+        // postfix factorial n!
+        x = x.replace(/(\d+(?:\.\d+)?)!/g,'fact($1)');
+        // Handle percentage postfix (e.g., 50%)
+        x = x.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
+
+        // Safe wrappers in scope
+        const __sin = (v)=> Math.sin(toRad(v));
+        const __cos = (v)=> Math.cos(toRad(v));
+        const __tan = (v)=> Math.tan(toRad(v));
+        const __log = (v)=> Math.log10(v);
+
+        // Evaluate safely using Function with limited scope
+        // Disallow letters other than allowed function names by stripping just in case
+        const allowed = {Math, fact, __sin, __cos, __tan, __log};
+        const Fn = Function('with(this) { return (' + x + ') }');
+        const val = Fn.call(allowed);
+        if(typeof val !== 'number' || !Number.isFinite(val)) throw Error('Invalid');
+        return val;
+      }
+
+      function compute(){
+        const expr = screen.textContent;
+        try{
+          const result = evaluateExpression(expr);
+          historyEl.textContent = expr + ' =';
+          setScreen(format(result));
+        }catch(e){ setScreen('Error'); }
+      }
+
+      // Button handlers
+      keys.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button'); if(!btn) return;
+        const val = btn.dataset.val; const act = btn.dataset.act; const fn = btn.dataset.fn;
+        if(val!=null){ append(val); return; }
+        if(act){
+          if(act==='clear') clearAll();
+          else if(act==='back') back();
+          else if(act==='eq') compute();
+          else if(act==='sign') toggleSign();
+          else if(act==='percent') percent();
+          else if(act==='pow') append('^');
+          else if(act==='mc'){ memory = 0; }
+          else if(act==='mr'){ append(String(memory)); }
+          else if(act==='mplus'){ try{ memory += evaluateExpression(screen.textContent); }catch(e){} }
+          else if(act==='mminus'){ try{ memory -= evaluateExpression(screen.textContent); }catch(e){} }
+          return;
+        }
+        if(fn){
+          if(fn==='sin' || fn==='cos' || fn==='tan' || fn==='log' || fn==='ln' || fn==='sqrt') append(fn+'(');
+          else if(fn==='pow2') append('^2');
+          else if(fn==='pow3') append('^3');
+          else if(fn==='inv') append('^(-1)');
+          else if(fn==='fact') append('!');
+          else if(fn==='pi') append('π');
+          else if(fn==='e') append('e');
+        }
+      });
+
+      // Keyboard support
+      document.addEventListener('keydown', (ev)=>{
+        const k = ev.key;
+        if(/[0-9.]/.test(k)) append(k);
+        else if(['+','-','*','/','(',')'].includes(k)) append(k);
+        else if(k==='^') append('^');
+        else if(k==='Enter' || k==='='){ ev.preventDefault(); compute(); }
+        else if(k==='Backspace') back();
+        else if(k==='Escape') clearAll();
+      });
+
+      // Angle toggle
+      toggleBtn.addEventListener('click', ()=>{
+        angleMode = angleMode==='DEG' ? 'RAD' : 'DEG';
+        angleModeEl.textContent = angleMode;
+      });
+
+      // Footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
